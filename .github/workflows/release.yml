@@ -22,7 +22,7 @@ jobs:
           go build -o bin/desktop-agent -ldflags "-X main.version=$GITHUB_REF_NAME" ./cmd/desktop-agent
           test "$(bin/desktop-agent version)" = "$GITHUB_REF_NAME"
           echo "MINOR=${GITHUB_REF_NAME%.*}" >> "$GITHUB_ENV"
-      - uses: goreleaser/goreleaser-action@v6
+      - uses: goreleaser/goreleaser-action@v7
         with:
           version: '~> v2'
           args: release --clean
