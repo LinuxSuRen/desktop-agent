@@ -37,7 +37,38 @@ By default `serve` listens on `127.0.0.1:9443` and **no device actions are enabl
 
 [Platform limitations](internal/platform/README.md) · [Camera selection and sharing](internal/camera/README.md). Capabilities indicate local prerequisites, not guaranteed permissions. Camera IDs can change after hot-plug. macOS lock state uses a non-public session flag; Linux depends on the session's LockedHint. Wayland wake is not implemented.
 
-## Connect Face
+## Connect to Face Fleet (outbound, opt-in)
+
+Use this mode instead of `serve` to enroll a logged-in desktop in **我的设备**. It opens an outbound TLS connection to the Face **fleet gRPC port**, not its Web port. No inbound listener, MCP, screenshot, audio, preview, shell or unlock is exposed. The desktop and Face clocks must agree for expiring commands and frame timestamps.
+
+1. Ask the operator for the fleet endpoint, e.g. `https://face.example.org:9444`. Its hostname must appear on the server certificate. Sign in to the trusted Face site over HTTPS, enroll your own face and request a one-time device token. **The token supplies the trusted CA**: never use a token from an untrusted source.
+2. Run as the desktop user and paste the token when prompted (stdin, not a command argument; terminal echo may be visible). Registration generates a local private key and submits a signed certificate request. It neither starts the agent nor changes login settings.
+
+```sh
+bin/desktop-agent register --server https://face.example.org:9444 --name 'Office laptop' \
+  --allow camera,lock,locked --config "$HOME/.desktop-agent/fleet.json"
+bin/desktop-agent start --config "$HOME/.desktop-agent/fleet.json"
+```
+
+3. In Face, select the camera from the reported local IDs, set the policy and enable guarding. `--allow` on `register` replaces the entire local list. Without it only `lock,locked` are allowed. `camera` explicitly permits enumeration and policy-controlled capture; add `wake` only if desired. `locked` reports lock state to Face on heartbeats when available. Only the owner sees this state in the device list. Use `--allow ''` for no permissions. Face cannot expand the list. Stop the agent before changing `allow` in its private JSON, then restart.
+
+Omit `--config` consistently to use `desktop-agent/fleet.json` under the OS user config directory (Linux `$XDG_CONFIG_HOME` or `~/.config`, macOS `~/Library/Application Support`, Windows `%AppData%`). Registration refuses to overwrite an existing file. Protect this identity like a password: it contains an unencrypted private key, not the enrollment token. Use a private directory (file mode 0600 on Unix; Windows inherits directory ACLs, so use an account-only folder). Do not sync or share it. To retire or replace a device, disable login startup, stop the process, revoke the device in Face and remove the local identity. Obtain a new token for re-enrollment.
+
+`start` stays in the foreground until stopped. It verifies the pinned CA and hostname with TLS 1.3 and authenticates with the device certificate. Heartbeats refresh capabilities and cameras every 10 seconds. Capture stops on disconnection, policy stop or 35 seconds of server silence. The agent reconnects with 1–30 second backoff. Only the newest JPEG is sampled at 1–5 fps (2 MiB maximum); camera failures are reported for policy retry. Neither frames nor offline actions are queued to disk.
+
+### Optional startup at desktop login
+
+Install the binary at a stable location, test foreground operation, then opt in **locally**:
+
+```sh
+bin/desktop-agent autostart enable --config "$HOME/.desktop-agent/fleet.json"
+# Remove the login entry:
+bin/desktop-agent autostart disable
+```
+
+This installs one per-user entry: XDG desktop autostart on Linux, a LaunchAgent on macOS, or `DesktopAgentFleet` in the current user's Run key on Windows. Changes apply at the next login; disabling does not terminate a running process. It is not a system service. Ensure FFmpeg and desktop tools are available in the login environment and OS permissions are granted. Re-enable after moving the binary or config.
+
+## Connect Face (legacy inbound listener)
 
 On Docker Desktop, the container normally reaches the Mac via `host.docker.internal`. If loopback is unreachable, bind `-addr` to a host interface reachable from Docker and restrict inbound TCP 9443 to intended clients. For LAN use, issue a server certificate with the correct DNS/IP SAN. Do not expose this listener to the internet.
 
