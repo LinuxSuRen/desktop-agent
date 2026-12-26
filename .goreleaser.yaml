@@ -1,0 +1,25 @@
+version: 2
+builds:
+  - main: ./cmd/desktop-agent
+    binary: desktop-agent
+    env: [CGO_ENABLED=0]
+    goos: [linux, darwin, windows]
+    goarch: [amd64, arm64]
+    ldflags: ['-s -w -X main.version={{.Tag}}']
+archives:
+  - formats: [tar.gz]
+    name_template: 'desktop-agent_{{ .Version }}_{{ .Os }}_{{ .Arch }}'
+    files:
+      - LICENSE
+      - README.md
+      - scripts/dev-certs.sh
+      - api/v1/desktop.proto
+      - internal/platform/README.md
+      - internal/camera/README.md
+    format_overrides:
+      - goos: windows
+        formats: [zip]
+checksum:
+  name_template: checksums.txt
+changelog:
+  use: github-native

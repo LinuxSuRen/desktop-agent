@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="Desktop Agent">
+ <rect x="5" y="5" width="110" height="110" rx="26" fill="#10273b"/>
+ <path d="M44 94h32M60 79v15M30 27h60q6 0 6 6v40q0 6-6 6H30q-6 0-6-6V33q0-6 6-6Z" fill="none" stroke="#67e8d5" stroke-width="6" stroke-linecap="round"/>
+ <circle cx="60" cy="53" r="14" fill="none" stroke="#fff" stroke-width="5"/><circle cx="60" cy="53" r="5" fill="#67e8d5"/>
+</svg>

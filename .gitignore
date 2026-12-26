@@ -1,0 +1,7 @@
+/certs/
+/bin/
+/desktop-agent
+/desktop-agent.exe
+*.key
+*.pem
+/dist/
