@@ -13,6 +13,10 @@ func command(feature, path string) (string, []string) {
 		return "/usr/bin/osascript", []string{"-e", `tell application "System Events" to keystroke "q" using {control down, command down}`}
 	case "wake":
 		return "/usr/bin/pmset", []string{"touch"}
+	case "unlock":
+		if command := os.Getenv("DESKTOP_AGENT_UNLOCK_COMMAND"); command != "" {
+			return "/bin/sh", []string{"-c", command}
+		}
 	case "locked":
 		return "/usr/bin/osascript", []string{"-l", "JavaScript", "-e", stateScript}
 	case "screenshot":

@@ -303,11 +303,12 @@ const file_api_v1_desktop_proto_rawDesc = "" +
 	"\x06Camera\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\"7\n" +
 	"\aDevices\x12,\n" +
-	"\acameras\x18\x01 \x03(\v2\x12.desktop.v1.CameraR\acameras2\xe8\x02\n" +
+	"\acameras\x18\x01 \x03(\v2\x12.desktop.v1.CameraR\acameras2\x98\x03\n" +
 	"\aDesktop\x127\n" +
 	"\fCapabilities\x12\x11.desktop.v1.Empty\x1a\x14.desktop.v1.Features\x12,\n" +
 	"\x04Lock\x12\x11.desktop.v1.Empty\x1a\x11.desktop.v1.Empty\x12,\n" +
 	"\x04Wake\x12\x11.desktop.v1.Empty\x1a\x11.desktop.v1.Empty\x12.\n" +
+	"\x06Unlock\x12\x11.desktop.v1.Empty\x1a\x11.desktop.v1.Empty\x12.\n" +
 	"\x06Locked\x12\x11.desktop.v1.Empty\x1a\x11.desktop.v1.State\x122\n" +
 	"\n" +
 	"Screenshot\x12\x11.desktop.v1.Empty\x1a\x11.desktop.v1.Image\x121\n" +
@@ -340,19 +341,21 @@ var file_api_v1_desktop_proto_depIdxs = []int32{
 	0, // 1: desktop.v1.Desktop.Capabilities:input_type -> desktop.v1.Empty
 	0, // 2: desktop.v1.Desktop.Lock:input_type -> desktop.v1.Empty
 	0, // 3: desktop.v1.Desktop.Wake:input_type -> desktop.v1.Empty
-	0, // 4: desktop.v1.Desktop.Locked:input_type -> desktop.v1.Empty
-	0, // 5: desktop.v1.Desktop.Screenshot:input_type -> desktop.v1.Empty
-	0, // 6: desktop.v1.Desktop.Cameras:input_type -> desktop.v1.Empty
-	4, // 7: desktop.v1.Desktop.Stream:input_type -> desktop.v1.Camera
-	1, // 8: desktop.v1.Desktop.Capabilities:output_type -> desktop.v1.Features
-	0, // 9: desktop.v1.Desktop.Lock:output_type -> desktop.v1.Empty
-	0, // 10: desktop.v1.Desktop.Wake:output_type -> desktop.v1.Empty
-	2, // 11: desktop.v1.Desktop.Locked:output_type -> desktop.v1.State
-	3, // 12: desktop.v1.Desktop.Screenshot:output_type -> desktop.v1.Image
-	5, // 13: desktop.v1.Desktop.Cameras:output_type -> desktop.v1.Devices
-	3, // 14: desktop.v1.Desktop.Stream:output_type -> desktop.v1.Image
-	8, // [8:15] is the sub-list for method output_type
-	1, // [1:8] is the sub-list for method input_type
+	0, // 4: desktop.v1.Desktop.Unlock:input_type -> desktop.v1.Empty
+	0, // 5: desktop.v1.Desktop.Locked:input_type -> desktop.v1.Empty
+	0, // 6: desktop.v1.Desktop.Screenshot:input_type -> desktop.v1.Empty
+	0, // 7: desktop.v1.Desktop.Cameras:input_type -> desktop.v1.Empty
+	4, // 8: desktop.v1.Desktop.Stream:input_type -> desktop.v1.Camera
+	1, // 9: desktop.v1.Desktop.Capabilities:output_type -> desktop.v1.Features
+	0, // 10: desktop.v1.Desktop.Lock:output_type -> desktop.v1.Empty
+	0, // 11: desktop.v1.Desktop.Wake:output_type -> desktop.v1.Empty
+	0, // 12: desktop.v1.Desktop.Unlock:output_type -> desktop.v1.Empty
+	2, // 13: desktop.v1.Desktop.Locked:output_type -> desktop.v1.State
+	3, // 14: desktop.v1.Desktop.Screenshot:output_type -> desktop.v1.Image
+	5, // 15: desktop.v1.Desktop.Cameras:output_type -> desktop.v1.Devices
+	3, // 16: desktop.v1.Desktop.Stream:output_type -> desktop.v1.Image
+	9, // [9:17] is the sub-list for method output_type
+	1, // [1:9] is the sub-list for method input_type
 	1, // [1:1] is the sub-list for extension type_name
 	1, // [1:1] is the sub-list for extension extendee
 	0, // [0:1] is the sub-list for field type_name

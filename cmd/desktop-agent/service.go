@@ -17,7 +17,7 @@ import (
 	"google.golang.org/grpc/status"
 )
 
-var features = []string{"lock", "wake", "locked", "screenshot", "camera"}
+var features = []string{"lock", "wake", "unlock", "locked", "screenshot", "camera"}
 
 func known(name string) bool { return slices.Contains(features, name) }
 
@@ -27,6 +27,7 @@ type service struct {
 	allowed    map[string]bool
 	supported  func(string) bool
 	lock, wake func(context.Context) error
+	unlock     func(context.Context) error
 	locked     func(context.Context) (bool, error)
 	screenshot func(context.Context) ([]byte, error)
 	list       func(context.Context) ([]string, error)
@@ -41,7 +42,7 @@ func nativeService() *service {
 		}
 		return platform.Supported(name)
 	},
-		lock: platform.Lock, wake: platform.Wake, locked: platform.Locked,
+		lock: platform.Lock, wake: platform.Wake, unlock: platform.Unlock, locked: platform.Locked,
 		screenshot: platform.Screenshot, list: camera.List, subscribe: camera.Subscribe,
 	}
 }
@@ -92,6 +93,13 @@ func (s *service) Wake(ctx context.Context, _ *pb.Empty) (*pb.Empty, error) {
 		return nil, err
 	}
 	return &pb.Empty{}, deviceError(s.wake(ctx))
+}
+
+func (s *service) Unlock(ctx context.Context, _ *pb.Empty) (*pb.Empty, error) {
+	if err := s.check("unlock"); err != nil {
+		return nil, err
+	}
+	return &pb.Empty{}, deviceError(s.unlock(ctx))
 }
 
 func (s *service) Locked(ctx context.Context, _ *pb.Empty) (*pb.State, error) {

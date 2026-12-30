@@ -68,15 +68,16 @@ func TestDesktop(t *testing.T) {
 	ctx, cancel := context.WithTimeout(t.Context(), 10*time.Second)
 	defer cancel()
 	var locked atomic.Bool
+	var unlocked atomic.Bool
 	frame := []byte{0xff, 0xd8, 0xff, 0xd9}
 	released := make(chan struct{}, 1)
-	s := &service{supported: func(f string) bool { return f != "wake" }, lock: func(context.Context) error { locked.Store(true); return nil }, locked: func(context.Context) (bool, error) { return locked.Load(), nil }, list: func(context.Context) ([]string, error) { return []string{"front"}, nil }, subscribe: func(ctx context.Context, id string) (<-chan []byte, error) {
+	s := &service{supported: func(f string) bool { return f != "wake" }, lock: func(context.Context) error { locked.Store(true); return nil }, unlock: func(context.Context) error { unlocked.Store(true); return nil }, locked: func(context.Context) (bool, error) { return locked.Load(), nil }, list: func(context.Context) ([]string, error) { return []string{"front"}, nil }, subscribe: func(ctx context.Context, id string) (<-chan []byte, error) {
 		ch := make(chan []byte, 1)
 		ch <- frame
 		go func() { <-ctx.Done(); released <- struct{}{} }()
 		return ch, nil
 	}}
-	check(t, s.configure("camera,locked,lock,wake"))
+	check(t, s.configure("camera,locked,lock,wake,unlock"))
 	server, client := testTLS(t)
 	ln, err := net.Listen("tcp", "127.0.0.1:0")
 	check(t, err)
@@ -100,6 +101,9 @@ func TestDesktop(t *testing.T) {
 	}
 	if _, err := rpc.Wake(ctx, &pb.Empty{}); status.Code(err) != codes.Unimplemented {
 		t.Fatal(err)
+	}
+	if _, err := rpc.Unlock(ctx, &pb.Empty{}); err != nil || !unlocked.Load() {
+		t.Fatalf("unlock request failed: %v", err)
 	}
 	a, b := mcp.NewInMemoryTransports()
 	ss, err := tools(rpc).Connect(ctx, a, nil)

@@ -24,6 +24,10 @@ func command(feature, path string) (string, []string) {
 		if x11 {
 			return "xset", []string{"dpms", "force", "on"}
 		}
+	case "unlock":
+		if command := os.Getenv("DESKTOP_AGENT_UNLOCK_COMMAND"); command != "" {
+			return "/bin/sh", []string{"-c", command}
+		}
 	case "screenshot":
 		if _, err := exec.LookPath("gnome-screenshot"); err == nil {
 			return "gnome-screenshot", []string{"-f", path}

@@ -56,6 +56,7 @@ func tools(client pb.DesktopClient) *mcp.Server {
 	addUnary(srv, "lock", "Lock the desktop session", client.Lock)
 	addUnary(srv, "locked", "Check if the session is locked", client.Locked)
 	addUnary(srv, "wake", "Turn on the display without unlocking", client.Wake)
+	addUnary(srv, "unlock", "Request the locally configured desktop unlock action", client.Unlock)
 	addUnary(srv, "screenshot", "Capture the desktop as a JPEG", client.Screenshot)
 	addUnary(srv, "cameras", "List available camera IDs", client.Cameras)
 	mcp.AddTool(srv, &mcp.Tool{Name: "camera_frame", Description: "Take one JPEG from a camera"}, func(ctx context.Context, _ *mcp.CallToolRequest, in cameraInput) (*mcp.CallToolResult, any, error) {

@@ -51,7 +51,7 @@ func run(ctx context.Context, args []string) error {
 	key := flags.String("key", "", "private key PEM")
 	var allow, serverName string
 	if serve {
-		flags.StringVar(&allow, "allow", "", "comma-separated features: lock,wake,locked,screenshot,camera")
+		flags.StringVar(&allow, "allow", "", "comma-separated features: lock,wake,unlock,locked,screenshot,camera")
 	} else {
 		flags.StringVar(&serverName, "server-name", "", "server certificate DNS name override")
 	}
