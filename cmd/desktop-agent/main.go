@@ -40,8 +40,14 @@ func run(ctx context.Context, args []string) error {
 		fmt.Println(version)
 		return nil
 	}
+	if len(args) > 0 {
+		switch args[0] {
+		case "register", "start", "autostart":
+			return fleetCommand(ctx, args)
+		}
+	}
 	if len(args) == 0 || (args[0] != "serve" && args[0] != "mcp") {
-		return errors.New("usage: desktop-agent serve|mcp|version (use serve -h or mcp -h for options)")
+		return errors.New("usage: desktop-agent register|start|autostart|serve|mcp|version (use <command> -h for options)")
 	}
 	serve := args[0] == "serve"
 	flags := flag.NewFlagSet(args[0], flag.ContinueOnError)
