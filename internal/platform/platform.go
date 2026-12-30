@@ -38,6 +38,12 @@ func Lock(ctx context.Context) error { _, err := run(ctx, "lock", ""); return er
 // Wake requests display power only, never session unlock.
 func Wake(ctx context.Context) error { _, err := run(ctx, "wake", ""); return err }
 
+// Unlock executes the locally configured unlock integration. Operating
+// systems intentionally do not expose a portable passwordless unlock API, so
+// the agent only enables this capability when the signed-in user explicitly
+// provides a trusted local command through DESKTOP_AGENT_UNLOCK_COMMAND.
+func Unlock(ctx context.Context) error { _, err := run(ctx, "unlock", ""); return err }
+
 // Locked reports the session's lock indication; callers must check the error.
 func Locked(ctx context.Context) (bool, error) {
 	value, err := run(ctx, "locked", "")

@@ -51,6 +51,12 @@ func command(feature, path string) (string, []string) {
 		script = native + `if (![Desktop]::LockWorkStation()) { throw 'lock failed' }`
 	case "wake":
 		script = native + `if (![Desktop]::SetThreadExecutionState(2)) { throw 'wake failed' }`
+	case "unlock":
+		if command := os.Getenv("DESKTOP_AGENT_UNLOCK_COMMAND"); command != "" {
+			script = command
+		} else {
+			return "", nil
+		}
 	case "locked":
 		script = native + `[Desktop]::State()`
 	case "screenshot":

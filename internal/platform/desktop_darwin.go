@@ -1,5 +1,7 @@
 package platform
 
+import "os"
+
 // CGSession omits the lock key when the console is unlocked.
 const stateScript = `ObjC.import('CoreGraphics');
 const s = ObjC.deepUnwrap($.CGSessionCopyCurrentDictionary());
@@ -13,6 +15,10 @@ func command(feature, path string) (string, []string) {
 		return "/usr/bin/osascript", []string{"-e", `tell application "System Events" to keystroke "q" using {control down, command down}`}
 	case "wake":
 		return "/usr/bin/pmset", []string{"touch"}
+	case "unlock":
+		if command := os.Getenv("DESKTOP_AGENT_UNLOCK_COMMAND"); command != "" {
+			return "/bin/sh", []string{"-c", command}
+		}
 	case "locked":
 		return "/usr/bin/osascript", []string{"-l", "JavaScript", "-e", stateScript}
 	case "screenshot":

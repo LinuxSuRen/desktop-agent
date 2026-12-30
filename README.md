@@ -24,10 +24,10 @@ bin/desktop-agent version
 # POSIX shell + OpenSSL 3. Creates a new certs/ directory; refuses to overwrite it.
 sh scripts/dev-certs.sh
 bin/desktop-agent serve -ca certs/ca.pem -cert certs/desktop.pem -key certs/desktop.key \
-  -allow camera,lock,locked,wake
+  -allow camera,lock,locked,wake,unlock
 ```
 
-By default `serve` listens on `127.0.0.1:9443` and **no device actions are enabled**. Add `screenshot` to `-allow` only if explicitly needed. Successful lock and wake responses mean the OS accepted the request; probe `Locked` separately. Wake turns the display on without unlocking, and cannot resume a sleeping computer over the network.
+By default `serve` listens on `127.0.0.1:9443` and **no device actions are enabled**. Add `screenshot` to `-allow` only if explicitly needed. Successful lock, wake and unlock responses mean the OS accepted the request; probe `Locked` separately. Wake turns the display on without unlocking, and cannot resume a sleeping computer over the network. Unlock requires a trusted local `DESKTOP_AGENT_UNLOCK_COMMAND` and `unlock` in `-allow`.
 
 | Desktop | Controls and capture | Camera input |
 | --- | --- | --- |
@@ -85,7 +85,7 @@ Mount **only** `ca.pem`, `face.pem`, `face.key` and the following JSON read-only
 }
 ```
 
-Use a Face build with the desktop-agent integration. In 屏幕守护 select the enumerated source, for example `agent://office/0` on macOS or `agent://office/%2Fdev%2Fvideo0` on Linux. The selected camera also selects the lock and wake target. Remote mode supports manual wake, not automatic wake or local idle-based eye checks. Remote frames are not a login camera. No fallback to the server's own desktop occurs on connection failure.
+Use a Face build with the desktop-agent integration. In 屏幕守护 select the enumerated source, for example `agent://office/0` on macOS or `agent://office/%2Fdev%2Fvideo0` on Linux. The selected camera also selects the lock, wake and unlock target. Remote mode supports agent-side auto-unlock after Face verifies a live face and matching body. Remote frames are not a login camera. No fallback to the server's own desktop occurs on connection failure.
 
 ## MCP stdio
 
@@ -98,7 +98,7 @@ bin/desktop-agent mcp -addr 127.0.0.1:9443 -ca certs/ca.pem -cert certs/mcp.pem 
 | MCP tool | gRPC method | Result |
 | --- | --- | --- |
 | `capabilities` | `Capabilities` | Enabled and locally supported features |
-| `lock`, `wake` | `Lock`, `Wake` | Request accepted |
+| `lock`, `wake`, `unlock` | `Lock`, `Wake`, `Unlock` | Request accepted |
 | `locked` | `Locked` | Boolean or an error, never infer unlocked on failure |
 | `screenshot` | `Screenshot` | JPEG image |
 | `cameras` | `Cameras` | Camera IDs |
