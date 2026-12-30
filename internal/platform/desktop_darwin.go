@@ -1,5 +1,7 @@
 package platform
 
+import "os"
+
 // CGSession omits the lock key when the console is unlocked.
 const stateScript = `ObjC.import('CoreGraphics');
 const s = ObjC.deepUnwrap($.CGSessionCopyCurrentDictionary());
